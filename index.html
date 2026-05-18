@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SingScore — Analyze any worship song for congregational singability. Get a score based on vocal range, key, rhythm, syllabic density, and melodic complexity." />
+  <meta name="theme-color" content="#0D0D0D" />
+  <meta property="og:title" content="SingScore — Worship Song Singability Analyzer" />
+  <meta property="og:description" content="Find out if your congregation can actually sing that song before Sunday." />
+  <title>SingScore — Congregation Singability Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAV
+  ════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="SingScore home">
+        <div class="nav-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 3v8.26A3.5 3.5 0 1 0 12.5 15V7.5H15V3h-4zM8 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="white"/>
+          </svg>
+        </div>
+        <span class="nav-logo-name">SingScore</span>
+      </a>
+      <div class="nav-right">
+        <a href="#how" class="nav-link">How It Works</a>
+        <a href="#analyzer" class="nav-btn">Analyze a Song</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <section class="hero" aria-labelledby="hero-heading">
+
+    <div class="hero-label" role="note">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+        <circle cx="5" cy="5" r="5" fill="currentColor" opacity="0.4"/>
+        <circle cx="5" cy="5" r="2.5" fill="currentColor"/>
+      </svg>
+      Worship Technology
+    </div>
+
+    <h1 class="hero-title" id="hero-heading">
+      <span class="hero-title-line"><span class="hero-title-inner">Can Your</span></span>
+      <span class="hero-title-line"><span class="hero-title-inner">Congregation</span></span>
+      <span class="hero-title-line"><span class="hero-title-inner">Sing It?</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Stop guessing. SingScore analyzes any worship song across five dimensions
+      and gives you an objective singability score — before you commit it to Sunday's setlist.
+    </p>
+
+    <div class="hero-meta" aria-label="Key statistics">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5</span>
+        <span class="hero-stat-label">Scoring Dimensions</span>
+      </div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">12</span>
+        <span class="hero-stat-label">Key Comparisons</span>
+      </div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">AI</span>
+        <span class="hero-stat-label">Powered Insights</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       ANALYZER
+  ════════════════════════════════════════ -->
+  <section class="analyzer-wrap" id="analyzer" aria-label="Song analyzer">
+    <div class="analyzer-grid">
+
+      <!-- ──────────────────────────────────
+           LEFT: INPUT PANEL
+      ────────────────────────────────── -->
+      <div class="input-panel" role="form" aria-label="Song analysis inputs">
+
+        <div class="panel-head">
+          <h2>Analyze a Song</h2>
+          <p>Fill in the details from the chord chart or recording</p>
+        </div>
+
+        <div class="form-sections">
+
+          <!-- 01 · Song Info -->
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">01</span>
+              <span class="section-name">Song Details</span>
+            </div>
+            <div class="fields">
+              <div class="fields-row">
+                <div class="field">
+                  <label class="field-label" for="song-title">Song Title</label>
+                  <input class="input" type="text" id="song-title" placeholder="e.g. Reckless Love" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="song-artist">Artist / Band</label>
+                  <input class="input" type="text" id="song-artist" placeholder="e.g. Cory Asbury" autocomplete="off" />
+                </div>
+              </div>
+              <div class="fields-row">
+                <div class="field">
+                  <label class="field-label" for="song-key">Song Key</label>
+                  <div class="select-wrap">
+                    <select class="select-input" id="song-key" aria-label="Select song key">
+                      <option value="">— Select —</option>
+                      <option value="C">C Major</option>
+                      <option value="Db">D♭ Major</option>
+                      <option value="D">D Major</option>
+                      <option value="Eb">E♭ Major</option>
+                      <option value="E">E Major</option>
+                      <option value="F">F Major</option>
+                      <option value="F#">F♯ Major</option>
+                      <option value="G" selected>G Major</option>
+                      <option value="Ab">A♭ Major</option>
+                      <option value="A">A Major</option>
+                      <option value="Bb">B♭ Major</option>
+                      <option value="B">B Major</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="song-bpm">Tempo (BPM)</label>
+                  <input class="input" type="number" id="song-bpm" placeholder="e.g. 72" min="40" max="220" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 · Vocal Range -->
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">02</span>
+              <span class="section-name">Highest Vocal Note</span>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label class="field-label" for="highest-note">Peak melody note in the lead vocal</label>
+                <div class="select-wrap">
+                  <select class="select-input" id="highest-note" aria-label="Select highest vocal note">
+                    <option value="">— Select —</option>
+                    <optgroup label="Very Accessible (below middle C area)">
+                      <option value="C3">C3 — Very low, effortless</option>
+                      <option value="D3">D3</option>
+                      <option value="E3">E3</option>
+                      <option value="F3">F3</option>
+                      <option value="G3">G3</option>
+                      <option value="A3">A3</option>
+                      <option value="B3">B3</option>
+                    </optgroup>
+                    <optgroup label="Accessible (middle range)">
+                      <option value="C4">C4 — Middle C, easy for most</option>
+                      <option value="D4">D4 — Comfortable for most</option>
+                      <option value="E4">E4 — Still accessible</option>
+                    </optgroup>
+                    <optgroup label="Moderate (starting to challenge)">
+                      <option value="F4">F4 — Pushing for untrained voices</option>
+                      <option value="G4">G4 — Threshold for most congregations</option>
+                    </optgroup>
+                    <optgroup label="Challenging (modern worship territory)">
+                      <option value="Ab4">A♭4 — Difficult for most</option>
+                      <option value="A4">A4 — Very challenging</option>
+                      <option value="Bb4">B♭4 — Only trained singers comfortable</option>
+                      <option value="B4">B4 — Extremely difficult</option>
+                    </optgroup>
+                    <optgroup label="Very High (consider transposing)">
+                      <option value="C5">C5 — Most congregations can't reach</option>
+                      <option value="D5">D5 — Professional vocalist territory</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <p class="field-hint">Check the chart or listen to the recording. The single highest note in the main melody — not a harmony part or vocal ad-lib.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 · Chorus Lyrics -->
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">03</span>
+              <span class="section-name">Chorus / Hook Lyrics</span>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label class="field-label" for="song-lyrics">Paste the chorus or main hook text</label>
+                <textarea class="input" id="song-lyrics" rows="5"
+                  placeholder="e.g.&#10;Oh, the overwhelming, never-ending, reckless love of God&#10;Oh, it chases me down, fights 'til I'm found&#10;Leaves the ninety-nine"
+                  aria-label="Chorus or hook lyrics"></textarea>
+                <p class="field-hint">Used to measure syllabic density — how many words are packed into each musical phrase.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 · Rhythm & Melody Feel -->
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">04</span>
+              <span class="section-name">Rhythm &amp; Melody Feel</span>
+            </div>
+            <div class="fields">
+
+              <div class="field">
+                <span class="field-label" id="synco-label">Rhythmic Complexity</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="synco-label">
+
+                  <div class="radio-pill">
+                    <input type="radio" name="syncopation" id="synco-minimal" value="minimal" checked />
+                    <label for="synco-minimal">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="radio-text-wrap">
+                        <span class="radio-main">Straight-ahead</span>
+                        <span class="radio-sub">Clear downbeats, easy to lock in — think Amazing Grace or Good Good Father</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="radio-pill">
+                    <input type="radio" name="syncopation" id="synco-moderate" value="moderate" />
+                    <label for="synco-moderate">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="radio-text-wrap">
+                        <span class="radio-main">Moderate syncopation</span>
+                        <span class="radio-sub">Some off-beat phrases, experienced congregations handle fine</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="radio-pill">
+                    <input type="radio" name="syncopation" id="synco-heavy" value="heavy" />
+                    <label for="synco-heavy">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="radio-text-wrap">
+                        <span class="radio-main">Heavy syncopation</span>
+                        <span class="radio-sub">Complex rhythmic feel, congregation needs to know this song well first</span>
+                      </span>
+                    </label>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="leap-label">Melodic Movement</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="leap-label">
+
+                  <div class="radio-pill">
+                    <input type="radio" name="leaps" id="leap-step" value="stepwise" checked />
+                    <label for="leap-step">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="radio-text-wrap">
+                        <span class="radio-main">Mostly stepwise</span>
+                        <span class="radio-sub">Notes move in small steps — very easy to follow</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="radio-pill">
+                    <input type="radio" name="leaps" id="leap-occasional" value="occasional" />
+                    <label for="leap-occasional">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="radio-text-wrap">
+                        <span class="radio-main">Occasional leaps</span>
+                        <span class="radio-sub">Some 4th/5th jumps but generally singable</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="radio-pill">
+                    <input type="radio" name="leaps" id="leap-frequent" value="frequent" />
+                    <label for="leap-frequent">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="radio-text-wrap">
+                        <span class="radio-main">Frequent large leaps</span>
+                        <span class="radio-sub">Melody jumps around a lot — hard to pick up by ear</span>
+                      </span>
+                    </label>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /form-sections -->
+
+        <button class="analyze-btn" id="analyze-btn" aria-label="Analyze song singability">
+          <span class="btn-text">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2a6 6 0 1 1 0 12A6 6 0 0 1 8 2zm0 1.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z" fill="currentColor" opacity="0.3"/>
+              <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Analyze Singability
+          </span>
+          <span class="btn-loading">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Analyzing…
+          </span>
+        </button>
+
+      </div><!-- /input-panel -->
+
+      <!-- ──────────────────────────────────
+           RIGHT: RESULTS PANEL
+      ────────────────────────────────── -->
+      <div class="results-panel" id="results-panel" role="region" aria-label="Analysis results" aria-live="polite">
+
+        <!-- Empty state (shown before first analysis) -->
+        <div class="results-empty" id="results-empty">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M17 5v10.26A4.5 4.5 0 1 0 18.5 19V9h4V5h-5.5zM12 22a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="#B0ADA6"/>
+            </svg>
+          </div>
+          <p class="empty-title">No analysis yet</p>
+          <p class="empty-sub">Fill in the song details on the left<br>and click Analyze Singability.</p>
+        </div>
+
+        <!-- Results (hidden until analysis) -->
+        <div id="results-content" hidden>
+
+          <!-- Score Header -->
+          <div class="score-header" id="score-header">
+            <div class="score-circle-wrap" aria-label="Score visualization">
+              <svg class="score-svg" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle class="score-track" cx="55" cy="55" r="49"/>
+                <circle class="score-arc" id="score-arc" cx="55" cy="55" r="49"/>
+              </svg>
+              <div class="score-inner">
+                <span class="score-number" id="score-number" aria-label="Score">--</span>
+                <span class="score-denom">/100</span>
+              </div>
+            </div>
+            <div class="score-info">
+              <div class="score-song-name" id="score-song-name">—</div>
+              <div class="score-song-artist" id="score-song-artist">—</div>
+              <div class="score-grade-wrap">
+                <span class="score-grade-badge" id="score-grade-badge">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-scores -->
+          <div class="subscores">
+            <div class="subscores-title">Score Breakdown</div>
+            <div class="subscore-row" id="subscore-row">
+
+              <div class="subscore-item" id="sub-range">
+                <div class="subscore-top">
+                  <span class="subscore-label">
+                    <span class="subscore-icon icon-green" aria-hidden="true">🎵</span>
+                    Vocal Range
+                  </span>
+                  <span class="subscore-val" id="val-range">—</span>
+                </div>
+                <div class="subscore-bar-wrap" role="progressbar" aria-label="Vocal range score" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="subscore-bar bar-green" id="bar-range" style="width:0%"></div>
+                </div>
+              </div>
+
+              <div class="subscore-item" id="sub-key">
+                <div class="subscore-top">
+                  <span class="subscore-label">
+                    <span class="subscore-icon icon-green" aria-hidden="true">🎸</span>
+                    Key Friendliness
+                  </span>
+                  <span class="subscore-val" id="val-key">—</span>
+                </div>
+                <div class="subscore-bar-wrap" role="progressbar" aria-label="Key friendliness score" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="subscore-bar bar-green" id="bar-key" style="width:0%"></div>
+                </div>
+              </div>
+
+              <div class="subscore-item" id="sub-rhythm">
+                <div class="subscore-top">
+                  <span class="subscore-label">
+                    <span class="subscore-icon icon-green" aria-hidden="true">🥁</span>
+                    Rhythmic Accessibility
+                  </span>
+                  <span class="subscore-val" id="val-rhythm">—</span>
+                </div>
+                <div class="subscore-bar-wrap" role="progressbar" aria-label="Rhythmic accessibility score" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="subscore-bar bar-green" id="bar-rhythm" style="width:0%"></div>
+                </div>
+              </div>
+
+              <div class="subscore-item" id="sub-syllabic">
+                <div class="subscore-top">
+                  <span class="subscore-label">
+                    <span class="subscore-icon icon-green" aria-hidden="true">💬</span>
+                    Syllabic Density
+                  </span>
+                  <span class="subscore-val" id="val-syllabic">—</span>
+                </div>
+                <div class="subscore-bar-wrap" role="progressbar" aria-label="Syllabic density score" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="subscore-bar bar-green" id="bar-syllabic" style="width:0%"></div>
+                </div>
+              </div>
+
+              <div class="subscore-item" id="sub-melody">
+                <div class="subscore-top">
+                  <span class="subscore-label">
+                    <span class="subscore-icon icon-green" aria-hidden="true">〰️</span>
+                    Melodic Simplicity
+                  </span>
+                  <span class="subscore-val" id="val-melody">—</span>
+                </div>
+                <div class="subscore-bar-wrap" role="progressbar" aria-label="Melodic simplicity score" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="subscore-bar bar-green" id="bar-melody" style="width:0%"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Key Transposition Grid -->
+          <div class="key-grid-section">
+            <div class="section-sub-title">Key Comparison</div>
+            <div class="section-sub-desc">How your score would change if you played this song in a different key.</div>
+            <div class="key-pills" id="key-pills" role="list" aria-label="Key comparison scores"></div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="recommendations">
+            <div class="section-sub-title" style="margin-bottom:0.75rem">Recommendations</div>
+            <div class="rec-list" id="rec-list" role="list" aria-label="Actionable recommendations"></div>
+          </div>
+
+          <!-- AI Insight -->
+          <div class="ai-insight">
+            <div class="section-sub-title" style="margin-bottom:0.75rem">AI Song Intelligence</div>
+            <div id="ai-box">
+              <!-- state managed by JS: ai-loading / ai-configure / ai-insight-box -->
+            </div>
+          </div>
+
+        </div><!-- /results-content -->
+
+      </div><!-- /results-panel -->
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       HOW IT WORKS
+  ════════════════════════════════════════ -->
+  <section class="how-section reveal" id="how" aria-labelledby="how-heading">
+    <div class="how-inner">
+      <span class="how-label">Methodology</span>
+      <h2 class="how-title" id="how-heading">Five Factors,<br>One Score.</h2>
+      <p class="how-sub">
+        SingScore weighs five evidence-based dimensions of congregational singability.
+        Each factor is weighted by its real-world impact on whether a room full of
+        untrained singers can participate.
+      </p>
+      <div class="how-factors" role="list">
+
+        <div class="how-factor" role="listitem">
+          <div class="factor-weight">30% Weight</div>
+          <div class="factor-name">Vocal Range</div>
+          <div class="factor-desc">The highest note in the lead melody. Above G4 and most untrained congregants begin to disengage. Above Bb4 is exclusive modern worship territory.</div>
+        </div>
+
+        <div class="how-factor" role="listitem">
+          <div class="factor-weight">22% Weight</div>
+          <div class="factor-name">Key Friendliness</div>
+          <div class="factor-desc">Some keys are ergonomically natural for both instruments and voice. G, A, and C lead the pack. Db and F# are almost never the right answer for a volunteer band.</div>
+        </div>
+
+        <div class="how-factor" role="listitem">
+          <div class="factor-weight">20% Weight</div>
+          <div class="factor-name">Rhythmic Accessibility</div>
+          <div class="factor-desc">Tempo and syncopation together. The sweet spot is 68–96 BPM with a clear pulse. Heavy syncopation requires a congregation to know a song deeply before they can sing it freely.</div>
+        </div>
+
+        <div class="how-factor" role="listitem">
+          <div class="factor-weight">16% Weight</div>
+          <div class="factor-name">Syllabic Density</div>
+          <div class="factor-desc">How many syllables are packed into the hook. Dense phrases leave no breath room. The most singable hooks are spacious — one syllable per beat or close to it.</div>
+        </div>
+
+        <div class="how-factor" role="listitem">
+          <div class="factor-weight">12% Weight</div>
+          <div class="factor-name">Melodic Simplicity</div>
+          <div class="factor-desc">How much the melody moves by step vs. large leaps. Stepwise motion is intuitive. Frequent octave leaps require more learning before a congregation moves from passive listening to active singing.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">SingScore</span>
+      <p class="footer-text">Built for worship leaders who want their congregation to actually sing.</p>
+      <span class="footer-copy">© 2025</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
